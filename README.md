@@ -1,6 +1,6 @@
 # Embroidery AI Converter
 
-A production-grade **AI Embroidery Digitizer** — a full-stack SaaS web platform that converts raster images (PNG/JPEG) into machine-embroidery-ready DST files using computer vision and a stitch intelligence pipeline.
+A full-stack  web platform that converts raster images (PNG/JPEG) into machine-embroidery-ready DST files using computer vision and a stitch intelligence pipeline.
 
 ---
 
