@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StitchCore AI - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "elevated": "#181818",
+                        "overlay": "#202020",
+                        "on-primary": "#472a00",
+                        "accent-dark": "#d97706",
+                        "primary": "#ffc174",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#c5e7ff",
+                        "surface-variant": "#353534",
+                        "warning": "#d97706",
+                        "bg": "#080808",
+                        "inverse-on-surface": "#313030",
+                        "border-heavy": "#3a3a3a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#2a1700",
+                        "danger-muted": "#dc26261a",
+                        "on-tertiary-fixed": "#001e2d",
+                        "on-tertiary": "#00344a",
+                        "on-primary-container": "#613b00",
+                        "surface-container": "#201f1f",
+                        "secondary": "#c8c6c5",
+                        "warning-muted": "#d977061a",
+                        "surface-dim": "#131313",
+                        "success-muted": "#16a34a1a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed-variant": "#653e00",
+                        "text-tertiary": "#555555",
+                        "border-subtle": "#1e1e1e",
+                        "primary-container": "#f59e0b",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#313030",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-tertiary-container": "#004966",
+                        "background": "#131313",
+                        "info-muted": "#2563eb1a",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "outline": "#a08e7a",
+                        "on-secondary-container": "#bab8b7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "info": "#2563eb",
+                        "secondary-container": "#4a4949",
+                        "accent-subtle": "#f59e0b33",
+                        "accent-light": "#fbbf24",
+                        "surface-tint": "#ffb95f",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface": "#101010",
+                        "text-secondary": "#8a8a8a",
+                        "primary-fixed": "#ffddb8",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474646",
+                        "accent-muted": "#f59e0b1a",
+                        "tertiary-container": "#1abdff",
+                        "on-surface": "#e5e2e1",
+                        "inverse-primary": "#855300",
+                        "text-primary": "#f0f0f0",
+                        "secondary-fixed": "#e5e2e1",
+                        "success": "#16a34a",
+                        "surface-container-highest": "#353534",
+                        "tertiary": "#8fd5ff",
+                        "danger": "#dc2626",
+                        "border-mid": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "accent": "#f59e0b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "xs": "8px",
+                        "micro": "4px",
+                        "lg": "20px",
+                        "6xl": "128px",
+                        "2xl": "32px",
+                        "sm": "12px",
+                        "5xl": "96px",
+                        "3xl": "48px",
+                        "xl": "24px",
+                        "4xl": "64px"
+                    },
+                    fontFamily: {
+                        "label-mono": ["JetBrains Mono"],
+                        "page-title": ["Syne"],
+                        "body-base": ["Geist"],
+                        "display": ["Syne"],
+                        "hero-headline": ["Syne"],
+                        "hero-subheading": ["Syne"],
+                        "ui-secondary": ["Geist"],
+                        "section-heading": ["Syne"],
+                        "body-lg": ["Geist"],
+                        "data-mono": ["JetBrains Mono"],
+                        "card-title": ["Geist"]
+                    },
+                    fontSize: {
+                        "label-mono": ["11px", { lineHeight: "1.0", letterSpacing: "0.06em", fontWeight: "500" }],
+                        "page-title": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "body-base": ["15px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display": ["96px", { lineHeight: "1.2", letterSpacing: "-0.03em", fontWeight: "800" }],
+                        "hero-headline": ["64px", { lineHeight: "1.2", letterSpacing: "-0.03em", fontWeight: "800" }],
+                        "hero-subheading": ["44px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "ui-secondary": ["13px", { lineHeight: "1.0", fontWeight: "500" }],
+                        "section-heading": ["25px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "body-lg": ["17px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "data-mono": ["13px", { lineHeight: "1.0", fontWeight: "400" }],
+                        "card-title": ["20px", { lineHeight: "1.6", fontWeight: "500" }]
+                    },
+                    boxShadow: {
+                        'accent': '0 0 8px 0 rgba(245, 158, 11, 0.5)',
+                        'md': '0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3)',
+                        'lg': '0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .input-glow:focus {
+            box-shadow: 0 0 8px 0 rgba(245, 158, 11, 0.5);
+            border-color: #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-bg text-on-surface font-body-base min-h-screen flex selection:bg-accent-muted selection:text-primary">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary font-ui-secondary text-ui-secondary font-display text-card-title font-bold text-primary fixed left-0 top-0 h-full w-[240px] z-40 border-r border-border-mid flat no shadows flex flex-col py-md hidden md:flex">
+<div class="px-xl mb-3xl flex flex-col gap-xs">
+<span class="font-display text-card-title font-bold text-primary tracking-tight">StitchCore</span>
+<span class="font-label-mono text-label-mono text-text-tertiary">Enterprise Tier</span>
+</div>
+<button class="mx-xl mb-xl bg-accent text-on-primary font-ui-secondary text-ui-secondary font-semibold py-sm px-md rounded-DEFAULT flex items-center justify-center gap-xs hover:bg-accent-light transition-colors cubic-bezier(0.16, 1, 0.3, 1)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Project
+        </button>
+<div class="flex-1 flex flex-col gap-xs px-sm">
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-ui-secondary text-ui-secondary">Dashboard</span>
+</a>
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+<span class="font-ui-secondary text-ui-secondary">Digitize</span>
+</a>
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-ui-secondary text-ui-secondary">Job History</span>
+</a>
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span class="font-ui-secondary text-ui-secondary">Assets</span>
+</a>
+<a class="bg-accent-muted text-primary border-r-2 border-primary hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-ui-secondary text-ui-secondary">Settings</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-xs px-sm pt-md border-t border-border-subtle mx-md">
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span class="font-ui-secondary text-ui-secondary">Support</span>
+</a>
+<a class="text-text-secondary hover:bg-elevated hover:text-on-surface hover:bg-elevated transition-colors duration-200 cubic-bezier(0.16, 1, 0.3, 1) transition-all flex items-center gap-sm py-sm px-md rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-ui-secondary text-ui-secondary">Billing</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary font-ui-secondary text-ui-secondary font-display text-card-title font-bold text-on-surface fixed top-0 right-0 left-0 md:left-[240px] z-30 border-b border-border-mid flat no shadows flex items-center justify-between px-xl h-[52px]">
+<div class="flex items-center gap-md">
+<button class="md:hidden text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display text-card-title font-bold text-on-surface">Workspace</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-bg border border-border-subtle rounded-DEFAULT px-sm py-xs w-64 focus-within:border-accent focus-within:shadow-accent transition-all">
+<span class="material-symbols-outlined text-text-tertiary text-[18px] mr-xs">search</span>
+<input class="bg-transparent border-none outline-none text-ui-secondary font-ui-secondary w-full placeholder:text-text-tertiary text-on-surface" placeholder="Search operations..." type="text"/>
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95 flex items-center justify-center relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-accent rounded-full"></span>
+</button>
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Settings Content -->
+<main class="flex-1 pt-[84px] px-md md:px-xl pb-3xl max-w-6xl mx-auto w-full">
+<div class="mb-2xl">
+<h2 class="font-page-title text-page-title text-on-surface mb-micro">Account Settings</h2>
+<p class="font-body-base text-body-base text-text-secondary">Manage your profile, security preferences, and data logic.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-2xl relative items-start">
+<!-- Vertical Nav Tabs -->
+<nav class="w-full md:w-64 flex-shrink-0 flex flex-col gap-xs md:sticky md:top-[84px]" id="settings-nav">
+<button class="tab-btn w-full text-left px-md py-sm rounded-DEFAULT bg-elevated border border-border-subtle text-primary font-ui-secondary text-ui-secondary flex items-center gap-sm relative overflow-hidden transition-all duration-300" data-target="profile-panel">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-accent"></div>
+<span class="material-symbols-outlined text-[18px]">person</span>
+                        Profile
+                    </button>
+<button class="tab-btn w-full text-left px-md py-sm rounded-DEFAULT bg-transparent border border-transparent text-text-secondary hover:bg-surface hover:text-on-surface font-ui-secondary text-ui-secondary flex items-center gap-sm transition-all duration-300" data-target="security-panel">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                        Security
+                    </button>
+<button class="tab-btn w-full text-left px-md py-sm rounded-DEFAULT bg-transparent border border-transparent text-text-secondary hover:bg-surface hover:text-on-surface font-ui-secondary text-ui-secondary flex items-center gap-sm transition-all duration-300" data-target="appearance-panel">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+    Appearance
+</button><button class="tab-btn w-full text-left px-md py-sm rounded-DEFAULT bg-transparent border border-transparent text-text-secondary hover:bg-surface hover:text-danger hover:border-danger-muted font-ui-secondary text-ui-secondary flex items-center gap-sm transition-all duration-300 mt-lg" data-target="danger-panel">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                        Danger Zone
+                    </button>
+</nav>
+<!-- Content Panels -->
+<div class="flex-1 w-full relative">
+<!-- Profile Panel -->
+<div class="tab-panel active bg-surface border border-border-mid rounded-DEFAULT p-xl shadow-md w-full opacity-100 transition-opacity duration-300" id="profile-panel">
+<h3 class="font-section-heading text-section-heading text-on-surface mb-lg border-b border-border-subtle pb-sm">Profile Details</h3>
+<div class="flex flex-col md:flex-row gap-xl items-start mb-2xl">
+<div class="relative group cursor-pointer">
+<div class="w-24 h-24 rounded-DEFAULT bg-elevated border border-border-subtle overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-text-tertiary">person</span>
+</div>
+<div class="absolute inset-0 bg-overlay/80 rounded-DEFAULT flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-accent">
+<span class="material-symbols-outlined text-accent text-[24px]">upload</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs justify-center flex-1">
+<span class="font-ui-secondary text-ui-secondary text-text-primary">Avatar</span>
+<span class="font-body-base text-body-base text-text-secondary text-sm">Upload a professional avatar. JPEG or PNG, max 2MB.</span>
+<div class="flex gap-sm mt-sm">
+<button class="bg-elevated border border-border-mid text-text-primary px-md py-xs rounded-DEFAULT font-ui-secondary text-ui-secondary hover:bg-surface-bright transition-colors">Change</button>
+<button class="bg-transparent border border-transparent text-text-tertiary px-md py-xs rounded-DEFAULT font-ui-secondary text-ui-secondary hover:text-danger transition-colors">Remove</button>
+</div>
+</div>
+</div>
+<form class="flex flex-col gap-lg">
+<div class="flex flex-col gap-micro">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Full Name</label>
+<input class="bg-bg border border-border-mid rounded-DEFAULT px-md py-sm font-body-base text-body-base text-on-surface outline-none input-glow transition-all w-full" type="text" value="System Administrator"/>
+</div>
+<div class="flex flex-col gap-micro">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Email Address</label>
+<div class="relative">
+<input class="bg-elevated border border-border-subtle rounded-DEFAULT px-md py-sm font-body-base text-body-base text-text-secondary outline-none w-full cursor-not-allowed" readonly="" type="email" value="admin@stitchcore.io"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 material-symbols-outlined text-[16px] text-text-tertiary">lock</span>
+</div>
+<span class="font-label-mono text-label-mono text-text-tertiary mt-xs">Email address cannot be changed directly. Contact support for transfer.</span>
+</div>
+<div class="flex flex-col gap-micro">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Timezone</label>
+<select class="bg-bg border border-border-mid rounded-DEFAULT px-md py-sm font-body-base text-body-base text-on-surface outline-none input-glow transition-all w-full appearance-none">
+<option>UTC - Coordinated Universal Time</option>
+<option>EST - Eastern Standard Time</option>
+<option>PST - Pacific Standard Time</option>
+</select>
+</div>
+<div class="mt-md flex justify-end">
+<button class="bg-accent text-on-primary font-ui-secondary text-ui-secondary font-semibold py-sm px-xl rounded-DEFAULT hover:bg-accent-light transition-colors shadow-md" type="button">
+                                    Save Changes
+                                </button>
+</div>
+</form>
+</div><div class="tab-panel hidden bg-surface border border-border-mid rounded-DEFAULT p-xl shadow-md w-full opacity-0 transition-opacity duration-300" id="appearance-panel">
+<h3 class="font-section-heading text-section-heading text-on-surface mb-lg border-b border-border-subtle pb-sm">Appearance Settings</h3>
+<div class="flex flex-col gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Interface Theme</label>
+<div class="flex p-1 bg-bg border border-border-mid rounded-lg w-fit">
+<button class="px-xl py-xs rounded-md text-ui-secondary font-ui-secondary transition-all theme-toggle-btn bg-accent text-on-primary" data-theme="dark">
+                    Dark
+                </button>
+<button class="px-xl py-xs rounded-md text-ui-secondary font-ui-secondary transition-all theme-toggle-btn text-text-secondary hover:text-on-surface" data-theme="light">
+                    Light
+                </button>
+</div>
+<p class="font-body-base text-body-base text-text-tertiary text-sm mt-xs">Select your preferred interface theme for the application workspace.</p>
+</div>
+</div>
+</div>
+<!-- Security Panel -->
+<div class="tab-panel hidden bg-surface border border-border-mid rounded-DEFAULT p-xl shadow-md w-full opacity-0 transition-opacity duration-300" id="security-panel">
+<h3 class="font-section-heading text-section-heading text-on-surface mb-lg border-b border-border-subtle pb-sm">Access Control</h3>
+<form class="flex flex-col gap-lg">
+<div class="flex flex-col gap-micro">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Current Password</label>
+<input class="bg-bg border border-border-mid rounded-DEFAULT px-md py-sm font-body-base text-body-base text-on-surface outline-none input-glow transition-all w-full md:w-2/3" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="border-t border-border-subtle my-sm"></div>
+<div class="flex flex-col gap-micro">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">New Password</label>
+<input class="bg-bg border border-border-mid rounded-DEFAULT px-md py-sm font-body-base text-body-base text-on-surface outline-none input-glow transition-all w-full md:w-2/3" id="new-password" placeholder="Enter new password" type="password"/>
+<div class="w-full md:w-2/3 mt-sm flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-mono text-label-mono text-text-tertiary uppercase">Signal Strength</span>
+<span class="font-label-mono text-label-mono text-primary uppercase" id="strength-text">Weak</span>
+</div>
+<div class="flex gap-micro h-[4px]">
+<div class="flex-1 bg-accent rounded-full transition-all duration-300"></div>
+<div class="flex-1 bg-border-mid rounded-full transition-all duration-300" id="bar-2"></div>
+<div class="flex-1 bg-border-mid rounded-full transition-all duration-300" id="bar-3"></div>
+<div class="flex-1 bg-border-mid rounded-full transition-all duration-300" id="bar-4"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-micro mt-sm">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase">Confirm Password</label>
+<input class="bg-bg border border-border-mid rounded-DEFAULT px-md py-sm font-body-base text-body-base text-on-surface outline-none input-glow transition-all w-full md:w-2/3" placeholder="Confirm new password" type="password"/>
+</div>
+<div class="mt-md">
+<button class="bg-elevated border border-border-mid text-text-primary font-ui-secondary text-ui-secondary font-semibold py-sm px-xl rounded-DEFAULT hover:border-accent hover:text-accent transition-colors shadow-md" type="button">
+                                    Update Credentials
+                                </button>
+</div>
+</form>
+<div class="mt-2xl border-t border-border-subtle pt-xl">
+<h4 class="font-card-title text-card-title text-on-surface mb-sm">Active Sessions</h4>
+<div class="bg-bg border border-border-subtle rounded-DEFAULT divide-y divide-border-subtle">
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-[24px] text-accent">desktop_windows</span>
+<div>
+<div class="font-ui-secondary text-ui-secondary text-on-surface">Mac OS • Chrome</div>
+<div class="font-label-mono text-label-mono text-text-tertiary">Current Session • IP: 192.168.1.1</div>
+</div>
+</div>
+</div>
+<div class="p-md flex items-center justify-between opacity-70">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-[24px] text-text-tertiary">smartphone</span>
+<div>
+<div class="font-ui-secondary text-ui-secondary text-text-secondary">iOS • Safari</div>
+<div class="font-label-mono text-label-mono text-text-tertiary">Last active: 2 hours ago</div>
+</div>
+</div>
+<button class="font-label-mono text-label-mono text-text-tertiary hover:text-danger uppercase transition-colors">Revoke</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Panel -->
+<div class="tab-panel hidden bg-surface border border-danger-muted rounded-DEFAULT p-xl shadow-md w-full opacity-0 transition-opacity duration-300" id="danger-panel">
+<h3 class="font-section-heading text-section-heading text-danger mb-lg border-b border-border-subtle pb-sm flex items-center gap-sm">
+<span class="material-symbols-outlined">warning</span>
+                            Destructive Operations
+                        </h3>
+<div class="flex flex-col gap-lg">
+<div>
+<h4 class="font-card-title text-card-title text-on-surface mb-xs">Deactivate Account</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-md">Temporarily disable your workspace. Machine instances will be paused but data retained.</p>
+<button class="bg-elevated border border-border-mid text-text-primary px-lg py-sm rounded-DEFAULT font-ui-secondary text-ui-secondary hover:bg-surface-bright transition-colors">Deactivate Workspace</button>
+</div>
+<div class="border-t border-border-subtle my-sm"></div>
+<div>
+<h4 class="font-card-title text-card-title text-danger mb-xs">Terminate Account</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-md">Permanently execute deletion protocols. All digitizing history, assets, and active processes will be irrevocably purged.</p>
+<div class="bg-danger-muted/30 border border-danger/30 rounded-DEFAULT p-md mb-md">
+<label class="flex items-start gap-sm cursor-pointer">
+<input class="mt-1 bg-bg border-danger/50 text-danger focus:ring-danger focus:ring-offset-bg rounded-sm" type="checkbox"/>
+<span class="font-body-base text-body-base text-text-primary text-sm">I acknowledge that this action is irreversible and all data will be lost immediately.</span>
+</label>
+</div>
+<button class="bg-danger/10 border border-danger text-danger px-lg py-sm rounded-DEFAULT font-ui-secondary text-ui-secondary font-semibold hover:bg-danger hover:text-on-primary-fixed transition-colors">
+                                    Delete My Account
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-elevated', 'border-border-subtle', 'text-primary');
+                    b.classList.add('bg-transparent', 'border-transparent', 'text-text-secondary');
+                    
+                    // Remove active indicator
+                    const indicator = b.querySelector('.absolute.bg-accent');
+                    if (indicator) indicator.remove();
+                });
+
+                // Set active button
+                btn.classList.add('bg-elevated', 'border-border-subtle');
+                btn.classList.remove('bg-transparent', 'border-transparent', 'text-text-secondary');
+                
+                // Add specific styling based on panel type
+                if (btn.dataset.target === 'danger-panel') {
+                    btn.classList.add('text-danger', 'border-danger-muted');
+                } else {
+                    btn.classList.add('text-primary');
+                    // Add accent indicator
+                    const indicator = document.createElement('div');
+                    indicator.className = 'absolute left-0 top-0 bottom-0 w-1 bg-accent';
+                    btn.prepend(indicator);
+                }
+
+                // Hide all panels
+                tabPanels.forEach(panel => {
+                    panel.classList.add('hidden');
+                    panel.classList.remove('opacity-100');
+                    panel.classList.add('opacity-0');
+                });
+
+                // Show target panel with slight delay for transition
+                const targetPanel = document.getElementById(btn.dataset.target);
+                targetPanel.classList.remove('hidden');
+                setTimeout(() => {
+                    targetPanel.classList.remove('opacity-0');
+                    targetPanel.classList.add('opacity-100');
+                }, 10);
+            });
+        });
+
+        // Simple Password Strength visualizer
+        const pwdInput = document.getElementById('new-password');
+        const strText = document.getElementById('strength-text');
+        const bar2 = document.getElementById('bar-2');
+        const bar3 = document.getElementById('bar-3');
+        const bar4 = document.getElementById('bar-4');
+
+        if(pwdInput) {
+            pwdInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const len = val.length;
+                
+                // Reset
+                bar2.className = 'flex-1 rounded-full transition-all duration-300 bg-border-mid';
+                bar3.className = 'flex-1 rounded-full transition-all duration-300 bg-border-mid';
+                bar4.className = 'flex-1 rounded-full transition-all duration-300 bg-border-mid';
+                strText.textContent = 'Weak';
+                strText.className = 'font-label-mono text-label-mono uppercase text-text-tertiary';
+
+                if (len > 0) {
+                     strText.textContent = 'Weak';
+                     strText.className = 'font-label-mono text-label-mono uppercase text-accent-dark';
+                }
+                
+                if (len >= 6) {
+                    bar2.classList.remove('bg-border-mid');
+                    bar2.classList.add('bg-accent');
+                    strText.textContent = 'Fair';
+                    strText.className = 'font-label-mono text-label-mono uppercase text-accent';
+                }
+                if (len >= 10 && /[A-Z]/.test(val) && /[0-9]/.test(val)) {
+                    bar3.classList.remove('bg-border-mid');
+                    bar3.classList.add('bg-primary');
+                    strText.textContent = 'Good';
+                    strText.className = 'font-label-mono text-label-mono uppercase text-primary';
+                }
+                if (len >= 12 && /[^A-Za-z0-9]/.test(val)) {
+                    bar4.classList.remove('bg-border-mid');
+                    bar4.classList.add('bg-success');
+                    bar2.classList.replace('bg-accent', 'bg-success');
+                    bar3.classList.replace('bg-primary', 'bg-success');
+                    
+                    // The first bar is always accent in default state, find and replace it if possible, 
+                    // but for simplicity we rely on the flex structural classes.
+                    strText.textContent = 'Robust';
+                    strText.className = 'font-label-mono text-label-mono uppercase text-success';
+                }
+            });
+        }
+    </script>
+<script>
+    const themeBtns = document.querySelectorAll('.theme-toggle-btn');
+    themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const theme = btn.dataset.theme;
+            
+            // Visual UI update for buttons
+            themeBtns.forEach(b => {
+                b.classList.remove('bg-accent', 'text-on-primary');
+                b.classList.add('text-text-secondary', 'hover:text-on-surface');
+            });
+            btn.classList.add('bg-accent', 'text-on-primary');
+            btn.classList.remove('text-text-secondary', 'hover:text-on-surface');
+
+            // Actual theme switching logic
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    });
+</script></body></html>

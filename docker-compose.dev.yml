@@ -1,0 +1,32 @@
+
+
+services:
+  api:
+    command: ["npx", "ts-node-dev", "--respawn", "--transpile-only", "src/index.ts"]
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./api/src:/app/src:delegated
+
+  worker:
+    command: ["npx", "ts-node-dev", "--respawn", "--transpile-only", "src/queue/worker.ts"]
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./api/src:/app/src:delegated
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src:delegated
+      - ./frontend/public:/app/public:delegated
+      - ./frontend/index.html:/app/index.html:delegated
+      - ./frontend/vite.config.ts:/app/vite.config.ts:delegated
+      - ./frontend/tailwind.config.ts:/app/tailwind.config.ts:delegated
+    environment:
+      VITE_API_URL: http://localhost:4000

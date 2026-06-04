@@ -1,0 +1,440 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Acion - Job History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Geist:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#313030",
+                        "border-subtle": "#1e1e1e",
+                        "on-surface-variant": "#d8c3ad",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "danger-muted": "#dc26261a",
+                        "text-secondary": "#8a8a8a",
+                        "accent-dark": "#d97706",
+                        "surface": "#101010",
+                        "secondary-container": "#4a4949",
+                        "surface-tint": "#ffb95f",
+                        "inverse-primary": "#855300",
+                        "danger": "#dc2626",
+                        "border-heavy": "#3a3a3a",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary": "#00344a",
+                        "outline-variant": "#534434",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#001e2d",
+                        "on-error": "#690005",
+                        "info": "#2563eb",
+                        "surface-dim": "#131313",
+                        "surface-bright": "#3a3939",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#bab8b7",
+                        "accent-light": "#fbbf24",
+                        "warning-muted": "#d977061a",
+                        "secondary": "#c8c6c5",
+                        "elevated": "#181818",
+                        "on-primary-container": "#613b00",
+                        "tertiary": "#8fd5ff",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-variant": "#353534",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "success": "#16a34a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#653e00",
+                        "success-muted": "#16a34a1a",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "on-secondary-fixed-variant": "#474646",
+                        "primary-container": "#f59e0b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed": "#2a1700",
+                        "border-mid": "#2a2a2a",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "accent-muted": "#f59e0b1a",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "outline": "#a08e7a",
+                        "primary": "#ffc174",
+                        "tertiary-container": "#1abdff",
+                        "on-primary": "#472a00",
+                        "inverse-on-surface": "#313030",
+                        "warning": "#d97706",
+                        "primary-fixed": "#ffddb8",
+                        "accent-subtle": "#f59e0b33",
+                        "text-primary": "#f0f0f0",
+                        "on-background": "#e5e2e1",
+                        "overlay": "#202020",
+                        "on-tertiary-container": "#004966",
+                        "bg": "#080808",
+                        "text-tertiary": "#555555",
+                        "on-error-container": "#ffdad6",
+                        "info-muted": "#2563eb1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "micro": "4px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "6xl": "128px",
+                        "4xl": "64px",
+                        "xs": "8px",
+                        "2xl": "32px",
+                        "3xl": "48px",
+                        "lg": "20px",
+                        "xl": "24px",
+                        "5xl": "96px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "ui-secondary": ["Geist"],
+                        "section-heading": ["Syne"],
+                        "display": ["Syne"],
+                        "card-title": ["Geist"],
+                        "page-title": ["Syne"],
+                        "hero-headline": ["Syne"],
+                        "body-lg": ["Geist"],
+                        "hero-subheading": ["Syne"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-base": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.06em", "fontWeight": "500"}],
+                        "ui-secondary": ["13px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "section-heading": ["25px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display": ["96px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "card-title": ["20px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "page-title": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "hero-headline": ["64px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-lg": ["17px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "hero-subheading": ["44px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "data-mono": ["13px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                        "body-base": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .transition-fast {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            transition-duration: 200ms;
+        }
+    </style>
+</head>
+<body class="bg-bg text-text-primary font-body-base min-h-screen flex selection:bg-accent-subtle selection:text-primary">
+<!-- SideNavBar -->
+<nav aria-label="Side Navigation" class="fixed left-0 top-0 h-full w-[240px] z-40 border-r border-border-mid bg-surface dark:bg-surface flex flex-col py-md">
+<!-- Header -->
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px] fill">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-display text-card-title font-bold text-primary leading-none">Acion</h1>
+<p class="font-ui-secondary text-ui-secondary text-text-secondary mt-1">Enterprise Tier</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-md mb-xl">
+<button class="w-full bg-primary text-on-primary font-ui-secondary text-ui-secondary py-sm px-md rounded transition-fast hover:bg-primary-container active:scale-[0.98] flex items-center justify-center gap-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Project
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-micro px-xs">
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+                Digitize
+            </a>
+<!-- Active Tab -->
+<a aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-accent-muted text-primary border-r-2 border-primary transition-fast font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                Job History
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+                Assets
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                Settings
+            </a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto flex flex-col gap-micro px-xs pt-md border-t border-border-subtle mx-md">
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+                Support
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                Billing
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[240px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[240px] z-30 border-b border-border-mid bg-surface dark:bg-surface flex items-center justify-between px-xl h-[52px]">
+<div class="flex items-center gap-md">
+<span class="font-display text-card-title font-bold text-on-surface">Workspace</span>
+</div>
+<div class="flex items-center gap-md">
+<!-- Search on Right (from JSON) -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="bg-surface-container-low border border-border-mid rounded text-text-primary font-ui-secondary text-ui-secondary pl-8 pr-md py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-fast placeholder:text-text-secondary w-64" placeholder="Search..." type="text">
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:text-primary hover:bg-elevated transition-fast">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button aria-label="Account" class="w-8 h-8 flex items-center justify-center rounded text-text-secondary hover:text-primary hover:bg-elevated transition-fast">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 pt-[52px] p-xl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+<!-- 1. Header Row -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-sm border-b border-border-subtle pb-sm">
+<div>
+<h2 class="font-section-heading text-section-heading text-text-primary tracking-tight" style="font-size: 28px;">Job History</h2>
+</div>
+<div class="font-data-mono text-data-mono text-text-secondary pb-1">
+                    14 total, 12 complete
+                </div>
+</div>
+<!-- 2. Filter Bar -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-md bg-surface p-sm rounded border border-border-subtle">
+<!-- Pill Group -->
+<div class="flex items-center gap-2 bg-bg p-1 rounded">
+<button class="px-md py-xs rounded bg-primary text-on-primary font-ui-secondary text-ui-secondary font-bold transition-fast">All</button>
+<button class="px-md py-xs rounded text-text-secondary hover:text-text-primary hover:bg-elevated font-ui-secondary text-ui-secondary transition-fast">Queued</button>
+<button class="px-md py-xs rounded text-text-secondary hover:text-text-primary hover:bg-elevated font-ui-secondary text-ui-secondary transition-fast">Processing</button>
+<button class="px-md py-xs rounded text-text-secondary hover:text-text-primary hover:bg-elevated font-ui-secondary text-ui-secondary transition-fast">Complete</button>
+<button class="px-md py-xs rounded text-text-secondary hover:text-text-primary hover:bg-elevated font-ui-secondary text-ui-secondary transition-fast">Failed</button>
+</div>
+<!-- Secondary Search -->
+<div class="relative w-full md:w-auto">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary text-[16px]">filter_list</span>
+<input class="w-full md:w-64 bg-bg border border-border-mid rounded text-text-primary font-data-mono text-data-mono pl-8 pr-sm py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-fast placeholder:text-text-tertiary" placeholder="Filter jobs..." type="text">
+</div>
+</div>
+<!-- 3. Job Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1: Complete -->
+<div class="bg-surface rounded border border-border-subtle p-md flex flex-col gap-sm hover:border-border-mid transition-fast group relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-label-mono text-label-mono text-text-secondary uppercase">Complete</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">2h ago</span>
+</div>
+<div class="h-32 bg-elevated rounded border border-border-mid overflow-hidden flex items-center justify-center relative group-hover:border-primary/30 transition-fast">
+<img alt="Thumbnail of Logo_Final_V2.png stitched design" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 transition-fast grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABbu2QLji53Ji0CKD7BD_SlUPjsV0_AqpdZCXtfbSmYO_VRlzx9oRmzQ0DdGoDevDFP03mLwjoU3fW6dDwHxVQ7X0DPP2n8EgTR2cnjy7wO03Q-NXhd6sJc1lXJ5UkGZM6zjuSl34MeXmBZrJ9mkCX6SFcP7RrJgiyDgjVIwMtrZff6qur8n_yVDTsculPzgfztCv-xSpCVr9vGeklNL6jEzWswwWXOWBOevMwr4UyOEYzALUnLEO39DWiYzOxrcW3Rld02nCk-XS3">
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Logo_Final_V2.png">Logo_Final_V2.png</h3>
+<div class="font-data-mono text-data-mono text-text-secondary mt-1 flex items-center gap-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">gesture</span> 12,847</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">palette</span> 8</span>
+</div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button aria-label="Delete" class="w-8 h-8 flex items-center justify-center rounded text-text-tertiary hover:text-danger hover:bg-danger-muted transition-fast">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<button aria-label="Download" class="w-8 h-8 flex items-center justify-center rounded text-primary bg-accent-muted hover:bg-primary hover:text-on-primary transition-fast">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Processing -->
+<div class="bg-surface rounded border border-primary/50 p-md flex flex-col gap-sm relative overflow-hidden shadow-[0_0_15px_rgba(245,158,11,0.05)]">
+<div class="absolute top-0 left-0 w-full h-1 bg-border-mid">
+<div class="h-full bg-primary w-[64%] shimmer"></div>
+</div>
+<div class="flex justify-between items-start mt-1">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono text-label-mono text-primary uppercase">Processing</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">Just now</span>
+</div>
+<div class="h-32 bg-elevated rounded border border-primary/20 overflow-hidden flex items-center justify-center relative">
+<img alt="Thumbnail of Complex_Floral_Mockup.jpg being processed" class="object-cover w-full h-full opacity-60 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRfFA-07UVNZ9bN2ZZL7RA3T3SZdh0fB4wVnK9f1f-_axp6lK_vPTaBG48ezPtGt2xW_q6F0TDm6kbl-49nuWaEOZsJTBesGtOtFbzVccfN5fCS-juf27as3E2IC7ZGd3E3zQ9B_cmZGOGryohFFjVUr2mvcaWPV1kfcWMG_xhJek1b9pIGCPj5Sve93_THFQagYVeAVG5frVpZk18nwLNDWNBnk5LcdoCqoo7JmhqyKIgVUBNJU4reEXJKiswXmLz1ZHn6vQ_5zef">
+<div class="absolute inset-0 border border-primary/40 rounded shimmer pointer-events-none"></div>
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Complex_Floral_Mockup.jpg">Complex_Floral_Mockup.jpg</h3>
+<div class="font-data-mono text-data-mono text-primary mt-1 flex items-center gap-sm">
+                            Calculating paths... 64%
+                        </div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button class="px-sm py-xs flex items-center gap-1 rounded text-text-secondary border border-border-mid hover:border-text-secondary hover:text-text-primary transition-fast font-ui-secondary text-ui-secondary">
+<span class="material-symbols-outlined text-[16px]">close</span> Cancel
+                        </button>
+</div>
+</div>
+<!-- Card 3: Complete (No Image) -->
+<div class="bg-surface rounded border border-border-subtle p-md flex flex-col gap-sm hover:border-border-mid transition-fast">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-label-mono text-label-mono text-text-secondary uppercase">Complete</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">Yesterday</span>
+</div>
+<div class="h-32 bg-bg rounded border border-border-subtle overflow-hidden flex flex-col items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[32px] text-border-heavy">image</span>
+<span class="font-data-mono text-[10px] text-text-tertiary">No Preview Generated</span>
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Brand_Asset_Primary.png">Brand_Asset_Primary.png</h3>
+<div class="font-data-mono text-data-mono text-text-secondary mt-1 flex items-center gap-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">gesture</span> 8,432</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">palette</span> 4</span>
+</div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button aria-label="Download" class="w-8 h-8 flex items-center justify-center rounded text-primary bg-accent-muted hover:bg-primary hover:text-on-primary transition-fast">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Failed -->
+<div class="bg-surface rounded border border-danger/30 p-md flex flex-col gap-sm bg-gradient-to-b from-danger-muted/20 to-transparent">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-danger"></span>
+<span class="font-label-mono text-label-mono text-danger uppercase">Failed</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">2 days ago</span>
+</div>
+<div class="h-32 bg-bg rounded border border-danger/20 overflow-hidden flex flex-col items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[24px] text-danger/50">warning</span>
+<span class="font-data-mono text-data-mono text-danger text-[11px] text-center px-sm">Low Contrast Exception<br>ERR_X09</span>
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Low_Res_Sketch.jpg">Low_Res_Sketch.jpg</h3>
+<div class="font-data-mono text-data-mono text-danger mt-1">
+                            Error: Source too noisy
+                        </div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button aria-label="Delete" class="w-8 h-8 flex items-center justify-center rounded text-text-tertiary hover:text-danger hover:bg-danger-muted transition-fast">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<button class="px-sm py-xs flex items-center gap-1 rounded text-text-secondary border border-border-mid hover:border-text-secondary hover:text-text-primary transition-fast font-ui-secondary text-ui-secondary">
+<span class="material-symbols-outlined text-[16px]">refresh</span> Retry
+                        </button>
+</div>
+</div>
+<!-- Card 5: Queued -->
+<div class="bg-surface rounded border border-border-subtle p-md flex flex-col gap-sm opacity-70">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full border border-text-secondary"></span>
+<span class="font-label-mono text-label-mono text-text-secondary uppercase">Queued</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">5m ago</span>
+</div>
+<div class="h-32 bg-bg rounded border border-border-subtle border-dashed overflow-hidden flex flex-col items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[24px] text-text-tertiary">hourglass_empty</span>
+<span class="font-data-mono text-[10px] text-text-tertiary">Awaiting Node</span>
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Winter_Collection_01.png">Winter_Collection_01.png</h3>
+<div class="font-data-mono text-data-mono text-text-secondary mt-1">
+                            Position #3 in cluster
+                        </div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button class="px-sm py-xs flex items-center gap-1 rounded text-text-tertiary hover:text-text-primary transition-fast font-ui-secondary text-ui-secondary">
+<span class="material-symbols-outlined text-[16px]">pause</span> Hold
+                        </button>
+</div>
+</div>
+<!-- Card 6: Complete -->
+<div class="bg-surface rounded border border-border-subtle p-md flex flex-col gap-sm hover:border-border-mid transition-fast">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-label-mono text-label-mono text-text-secondary uppercase">Complete</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-tertiary text-[11px]">1 week ago</span>
+</div>
+<div class="h-32 bg-bg rounded border border-border-subtle overflow-hidden flex items-center justify-center relative">
+<div class="w-16 h-16 rounded-full border-2 border-primary border-dashed opacity-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-primary opacity-50">data_object</span>
+</div>
+</div>
+<div>
+<h3 class="font-card-title text-card-title text-text-primary truncate" title="Pocket_Emblem.svg">Pocket_Emblem.svg</h3>
+<div class="font-data-mono text-data-mono text-text-secondary mt-1 flex items-center gap-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">gesture</span> 3,120</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">palette</span> 2</span>
+</div>
+</div>
+<div class="mt-auto pt-sm flex justify-end gap-sm border-t border-border-subtle">
+<button aria-label="Download" class="w-8 h-8 flex items-center justify-center rounded text-primary bg-accent-muted hover:bg-primary hover:text-on-primary transition-fast">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>
+
+
+
+
+
+
+

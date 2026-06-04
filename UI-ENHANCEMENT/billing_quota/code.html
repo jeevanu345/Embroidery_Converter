@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StitchCore - Billing &amp; Quota</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "elevated": "#181818",
+                        "overlay": "#202020",
+                        "on-primary": "#472a00",
+                        "accent-dark": "#d97706",
+                        "primary": "#ffc174",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#c5e7ff",
+                        "surface-variant": "#353534",
+                        "warning": "#d97706",
+                        "bg": "#080808",
+                        "inverse-on-surface": "#313030",
+                        "border-heavy": "#3a3a3a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#2a1700",
+                        "danger-muted": "#dc26261a",
+                        "on-tertiary-fixed": "#001e2d",
+                        "on-tertiary": "#00344a",
+                        "on-primary-container": "#613b00",
+                        "surface-container": "#201f1f",
+                        "secondary": "#c8c6c5",
+                        "warning-muted": "#d977061a",
+                        "surface-dim": "#131313",
+                        "success-muted": "#16a34a1a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed-variant": "#653e00",
+                        "text-tertiary": "#555555",
+                        "border-subtle": "#1e1e1e",
+                        "primary-container": "#f59e0b",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#313030",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-tertiary-container": "#004966",
+                        "background": "#131313",
+                        "info-muted": "#2563eb1a",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "outline": "#a08e7a",
+                        "on-secondary-container": "#bab8b7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "info": "#2563eb",
+                        "secondary-container": "#4a4949",
+                        "accent-subtle": "#f59e0b33",
+                        "accent-light": "#fbbf24",
+                        "surface-tint": "#ffb95f",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface": "#101010",
+                        "text-secondary": "#8a8a8a",
+                        "primary-fixed": "#ffddb8",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474646",
+                        "accent-muted": "#f59e0b1a",
+                        "tertiary-container": "#1abdff",
+                        "on-surface": "#e5e2e1",
+                        "inverse-primary": "#855300",
+                        "text-primary": "#f0f0f0",
+                        "secondary-fixed": "#e5e2e1",
+                        "success": "#16a34a",
+                        "surface-container-highest": "#353534",
+                        "tertiary": "#8fd5ff",
+                        "danger": "#dc2626",
+                        "border-mid": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "8px",
+                        "micro": "4px",
+                        "lg": "20px",
+                        "6xl": "128px",
+                        "2xl": "32px",
+                        "sm": "12px",
+                        "5xl": "96px",
+                        "3xl": "48px",
+                        "xl": "24px",
+                        "4xl": "64px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "page-title": ["Syne"],
+                        "body-base": ["Geist"],
+                        "display": ["Syne"],
+                        "hero-headline": ["Syne"],
+                        "hero-subheading": ["Syne"],
+                        "ui-secondary": ["Geist"],
+                        "section-heading": ["Syne"],
+                        "body-lg": ["Geist"],
+                        "data-mono": ["JetBrains Mono"],
+                        "card-title": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["11px", { "lineHeight": "1.0", "letterSpacing": "0.06em", "fontWeight": "500" }],
+                        "page-title": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-base": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display": ["96px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "hero-headline": ["64px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "hero-subheading": ["44px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "ui-secondary": ["13px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "section-heading": ["25px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["17px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "data-mono": ["13px", { "lineHeight": "1.0", "fontWeight": "400" }],
+                        "card-title": ["20px", { "lineHeight": "1.6", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #080808; color: #e5e2e1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .nav-transition { transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .plan-glow:focus-within { box-shadow: 0 0 0 1px #d97706; }
+    </style>
+</head>
+<body class="bg-bg text-on-surface font-body-base antialiased selection:bg-accent-muted selection:text-primary min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface dark:bg-surface fixed left-0 top-0 h-full w-[240px] z-40 border-r border-border-mid flex flex-col h-full py-md hidden md:flex">
+<div class="px-xl mb-2xl">
+<h1 class="font-display text-card-title font-bold text-primary">StitchCore</h1>
+<p class="font-ui-secondary text-ui-secondary text-text-secondary mt-micro">Enterprise Tier</p>
+</div>
+<div class="px-xl mb-xl">
+<button class="w-full bg-primary text-on-primary font-ui-secondary text-ui-secondary py-sm rounded flex items-center justify-center gap-xs hover:bg-accent-light transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Project
+            </button>
+</div>
+<nav class="flex-1 px-md flex flex-col gap-micro">
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition text-text-secondary hover:bg-elevated hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-ui-secondary text-ui-secondary">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition text-text-secondary hover:bg-elevated hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-ui-secondary text-ui-secondary">Digitize</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition text-text-secondary hover:bg-elevated hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-ui-secondary text-ui-secondary">Job History</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition text-text-secondary hover:bg-elevated hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-ui-secondary text-ui-secondary">Assets</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition bg-accent-muted text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-ui-secondary text-ui-secondary">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-md flex flex-col gap-micro">
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition text-text-secondary hover:bg-elevated hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-ui-secondary text-ui-secondary">Support</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded nav-transition bg-accent-muted text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-ui-secondary text-ui-secondary">Billing</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface fixed top-0 right-0 left-0 md:left-[240px] z-30 border-b border-border-mid flex items-center justify-between px-xl h-[52px]">
+<div class="font-display text-card-title font-bold text-on-surface md:hidden">Workspace</div>
+<div class="hidden md:block"></div> <!-- Spacer for flex-between on desktop -->
+<div class="flex items-center gap-md">
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-[52px] p-xl md:p-3xl max-w-[1200px] w-full mx-auto">
+<header class="mb-2xl flex justify-between items-end">
+<div>
+<h2 class="font-page-title text-page-title text-text-primary mb-xs">Billing &amp; Quota</h2>
+<p class="font-body-base text-body-base text-text-secondary">Manage your subscription and monitor machine usage.</p>
+</div>
+</header>
+<!-- Current Plan & Quota Card -->
+<section class="bg-surface border border-border-subtle rounded-xl p-xl mb-3xl">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg mb-lg border-b border-border-mid pb-lg">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<h3 class="font-section-heading text-section-heading text-text-primary">Starter Plan</h3>
+<span class="bg-surface-bright text-text-primary font-label-mono text-label-mono px-2 py-1 rounded-full border border-border-mid">ACTIVE</span>
+</div>
+<p class="font-body-base text-body-base text-text-secondary">Billed $49/mo. Next invoice on Oct 1, 2024.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-border-mid text-text-primary font-ui-secondary text-ui-secondary rounded hover:bg-elevated transition-colors">Manage Billing</button>
+<button class="px-md py-sm bg-primary text-on-primary font-ui-secondary text-ui-secondary rounded hover:bg-accent-light transition-colors font-bold">Upgrade Plan</button>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-sm">
+<span class="font-ui-secondary text-ui-secondary text-text-secondary">Monthly Job Quota</span>
+<div class="text-right">
+<span class="font-data-mono text-data-mono text-primary">42</span>
+<span class="font-data-mono text-data-mono text-text-secondary"> / 50</span>
+</div>
+</div>
+<div class="w-full bg-surface-bright rounded-full h-2 mb-xs overflow-hidden border border-border-subtle">
+<div class="bg-primary h-2 rounded-full" style="width: 84%"></div>
+</div>
+<p class="font-label-mono text-label-mono text-text-tertiary">8 jobs remaining until cycle reset.</p>
+</div>
+</section>
+<!-- Plan Grid -->
+<h3 class="font-section-heading text-section-heading text-text-primary mb-lg">Available Plans</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border-mid border border-border-mid rounded-xl overflow-hidden mb-3xl">
+<!-- Free -->
+<div class="bg-surface p-lg flex flex-col hover:bg-elevated transition-colors">
+<h4 class="font-card-title text-card-title text-text-primary mb-xs">Free</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-lg min-h-[48px]">For hobbyists exploring digital embroidery.</p>
+<div class="font-page-title text-page-title text-text-primary mb-xl">$0<span class="font-ui-secondary text-ui-secondary text-text-secondary">/mo</span></div>
+<ul class="flex flex-col gap-sm mb-xl flex-1">
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-text-tertiary" style="font-size:16px">check</span> 5 Jobs/mo</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-text-tertiary" style="font-size:16px">check</span> Standard Resolution</li>
+</ul>
+<button class="w-full py-sm border border-border-mid text-text-secondary font-ui-secondary text-ui-secondary rounded cursor-not-allowed opacity-50" disabled="">Current</button>
+</div>
+<!-- Starter (Current) -->
+<div class="bg-surface p-lg flex flex-col hover:bg-elevated transition-colors relative">
+<div class="absolute top-0 right-0 bg-surface-bright text-text-secondary font-label-mono text-label-mono px-2 py-1 rounded-bl-lg border-b border-l border-border-mid">ACTIVE</div>
+<h4 class="font-card-title text-card-title text-text-primary mb-xs">Starter</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-lg min-h-[48px]">Perfect for independent creators.</p>
+<div class="font-page-title text-page-title text-text-primary mb-xl">$49<span class="font-ui-secondary text-ui-secondary text-text-secondary">/mo</span></div>
+<ul class="flex flex-col gap-sm mb-xl flex-1">
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> 50 Jobs/mo</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> High-Res Export</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> Basic Support</li>
+</ul>
+<button class="w-full py-sm border border-border-mid text-text-primary font-ui-secondary text-ui-secondary rounded hover:bg-elevated transition-colors">Manage</button>
+</div>
+<!-- Pro (Featured) -->
+<div class="bg-surface p-lg flex flex-col transition-colors relative plan-glow" style="box-shadow: inset 0 0 0 2px #d97706;">
+<div class="absolute top-0 right-0 bg-primary text-on-primary font-label-mono text-label-mono px-2 py-1 rounded-bl-lg font-bold">RECOMMENDED</div>
+<h4 class="font-card-title text-card-title text-primary mb-xs">Pro</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-lg min-h-[48px]">For professional studios.</p>
+<div class="font-page-title text-page-title text-text-primary mb-xl">$199<span class="font-ui-secondary text-ui-secondary text-text-secondary">/mo</span></div>
+<ul class="flex flex-col gap-sm mb-xl flex-1">
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-primary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> 500 Jobs/mo</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-primary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> Machine API Access</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-primary"><span class="material-symbols-outlined text-primary" style="font-size:16px">check</span> Priority Support</li>
+</ul>
+<button class="w-full py-sm bg-primary text-on-primary font-ui-secondary text-ui-secondary rounded hover:bg-accent-light transition-colors font-bold">Upgrade to Pro</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-surface p-lg flex flex-col hover:bg-elevated transition-colors">
+<h4 class="font-card-title text-card-title text-text-primary mb-xs">Enterprise</h4>
+<p class="font-body-base text-body-base text-text-secondary mb-lg min-h-[48px]">Custom solutions for industrial scale.</p>
+<div class="font-page-title text-page-title text-text-primary mb-xl">Custom</div>
+<ul class="flex flex-col gap-sm mb-xl flex-1">
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-text-tertiary" style="font-size:16px">check</span> Unlimited Jobs</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-text-tertiary" style="font-size:16px">check</span> On-Prem Deployment</li>
+<li class="flex items-start gap-xs font-ui-secondary text-ui-secondary text-text-secondary"><span class="material-symbols-outlined text-text-tertiary" style="font-size:16px">check</span> Dedicated Success Mgr</li>
+</ul>
+<button class="w-full py-sm border border-border-mid text-text-primary font-ui-secondary text-ui-secondary rounded hover:bg-elevated transition-colors">Contact Sales</button>
+</div>
+</div>
+<!-- Billing History -->
+<h3 class="font-section-heading text-section-heading text-text-primary mb-lg">Billing History</h3>
+<div class="bg-surface border border-border-subtle rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-bright border-b border-border-mid">
+<th class="py-sm px-lg font-label-mono text-label-mono text-text-secondary font-medium">DATE</th>
+<th class="py-sm px-lg font-label-mono text-label-mono text-text-secondary font-medium">DESCRIPTION</th>
+<th class="py-sm px-lg font-label-mono text-label-mono text-text-secondary font-medium">AMOUNT</th>
+<th class="py-sm px-lg font-label-mono text-label-mono text-text-secondary font-medium">STATUS</th>
+<th class="py-sm px-lg font-label-mono text-label-mono text-text-secondary font-medium text-right">INVOICE</th>
+</tr>
+</thead>
+<tbody class="font-data-mono text-data-mono text-text-primary divide-y divide-border-subtle">
+<tr class="hover:bg-elevated transition-colors">
+<td class="py-md px-lg">2024-09-01</td>
+<td class="py-md px-lg">Starter Plan (Sep)</td>
+<td class="py-md px-lg">$49.00</td>
+<td class="py-md px-lg"><span class="bg-success-muted text-success px-2 py-1 rounded-full text-[10px]">PAID</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-size: 18px;">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-elevated transition-colors">
+<td class="py-md px-lg">2024-08-01</td>
+<td class="py-md px-lg">Starter Plan (Aug)</td>
+<td class="py-md px-lg">$49.00</td>
+<td class="py-md px-lg"><span class="bg-success-muted text-success px-2 py-1 rounded-full text-[10px]">PAID</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-size: 18px;">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-elevated transition-colors">
+<td class="py-md px-lg">2024-07-01</td>
+<td class="py-md px-lg">Starter Plan (Jul)</td>
+<td class="py-md px-lg">$49.00</td>
+<td class="py-md px-lg"><span class="bg-success-muted text-success px-2 py-1 rounded-full text-[10px]">PAID</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-size: 18px;">download</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+<!-- Footer (from JSON) -->
+<footer class="w-full py-3xl border-t border-border-subtle bg-bg dark:bg-bg mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-xl max-w-7xl mx-auto gap-md">
+<div class="font-display text-ui-secondary text-text-primary">StitchCore</div>
+<div class="font-label-mono text-label-mono text-text-secondary">© 2024 StitchCore AI Industrial Systems. All rights reserved.</div>
+<div class="flex gap-md font-label-mono text-label-mono text-text-tertiary">
+<a class="hover:text-primary transition-colors opacity-100 hover:opacity-80" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors opacity-100 hover:opacity-80" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors opacity-100 hover:opacity-80" href="#">Machine API</a>
+<a class="hover:text-primary transition-colors opacity-100 hover:opacity-80" href="#">Status</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Acion - New Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom Scrollbar for a more integrated look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a3a; 
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #f59e0b; /* accent */
+            cursor: pointer;
+            margin-top: -6px; /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); /* shadow-accent glow */
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #1e1e1e; /* border-subtle */
+            border-radius: 2px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        input[type=range]:focus::-webkit-slider-thumb {
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+        }
+        
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #f59e0b;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #f59e0b;
+        }
+        .toggle-checkbox {
+            right: 0;
+            z-index: 1;
+            border-color: #e5e2e1;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toggle-label {
+            width: 3rem;
+            height: 1.5rem;
+            background-color: #353534;
+            border-radius: 9999px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toggle-dot {
+            top: 0.25rem;
+            left: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            background-color: #080808;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toggle-checkbox:checked ~ .toggle-dot {
+            transform: translateX(1.5rem);
+            background-color: #080808;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#e5e2e1",
+                      "background": "#131313",
+                      "primary-fixed-dim": "#ffb95f",
+                      "tertiary-container": "#1abdff",
+                      "on-tertiary-fixed": "#001e2d",
+                      "accent-light": "#fbbf24",
+                      "primary-container": "#f59e0b",
+                      "surface": "#101010",
+                      "danger-muted": "#dc26261a",
+                      "border-mid": "#2a2a2a",
+                      "warning-muted": "#d977061a",
+                      "border-subtle": "#1e1e1e",
+                      "surface-container-low": "#1c1b1b",
+                      "bg": "#080808",
+                      "surface-container-highest": "#353534",
+                      "tertiary": "#8fd5ff",
+                      "tertiary-fixed-dim": "#7fd0ff",
+                      "success": "#16a34a",
+                      "on-surface": "#e5e2e1",
+                      "inverse-surface": "#e5e2e1",
+                      "accent-dark": "#d97706",
+                      "on-primary-fixed-variant": "#653e00",
+                      "on-primary-fixed": "#2a1700",
+                      "primary-fixed": "#ffddb8",
+                      "primary": "#ffc174",
+                      "on-primary-container": "#613b00",
+                      "success-muted": "#16a34a1a",
+                      "surface-dim": "#131313",
+                      "text-primary": "#f0f0f0",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "secondary": "#c8c6c5",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "outline": "#a08e7a",
+                      "on-error-container": "#ffdad6",
+                      "danger": "#dc2626",
+                      "on-secondary-container": "#bab8b7",
+                      "error-container": "#93000a",
+                      "accent-muted": "#f59e0b1a",
+                      "info": "#2563eb",
+                      "surface-tint": "#ffb95f",
+                      "tertiary-fixed": "#c5e7ff",
+                      "surface-container": "#201f1f",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary": "#00344a",
+                      "on-surface-variant": "#d8c3ad",
+                      "inverse-on-surface": "#313030",
+                      "outline-variant": "#534434",
+                      "text-secondary": "#8a8a8a",
+                      "on-tertiary-container": "#004966",
+                      "border-heavy": "#3a3a3a",
+                      "accent-subtle": "#f59e0b33",
+                      "info-muted": "#2563eb1a",
+                      "on-secondary-fixed-variant": "#474646",
+                      "on-secondary": "#313030",
+                      "surface-variant": "#353534",
+                      "on-error": "#690005",
+                      "text-tertiary": "#555555",
+                      "on-primary": "#472a00",
+                      "error": "#ffb4ab",
+                      "elevated": "#181818",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-bright": "#3a3939",
+                      "overlay": "#202020",
+                      "on-tertiary-fixed-variant": "#004c6a",
+                      "warning": "#d97706",
+                      "inverse-primary": "#855300",
+                      "secondary-container": "#4a4949"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "2xl": "32px",
+                      "micro": "4px",
+                      "lg": "20px",
+                      "xs": "8px",
+                      "4xl": "64px",
+                      "sm": "12px",
+                      "xl": "24px",
+                      "md": "16px",
+                      "5xl": "96px",
+                      "6xl": "128px",
+                      "3xl": "48px"
+              },
+              "fontFamily": {
+                      "ui-secondary": [
+                              "Geist"
+                      ],
+                      "label-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "hero-subheading": [
+                              "Syne"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "section-heading": [
+                              "Syne"
+                      ],
+                      "display": [
+                              "Syne"
+                      ],
+                      "card-title": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "page-title": [
+                              "Syne"
+                      ],
+                      "body-base": [
+                              "Geist"
+                      ],
+                      "hero-headline": [
+                              "Syne"
+                      ]
+              },
+              "fontSize": {
+                      "ui-secondary": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-mono": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "hero-subheading": [
+                              "44px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "section-heading": [
+                              "25px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "96px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "card-title": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "17px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "page-title": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-base": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-headline": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-bg text-text-primary font-body-base antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Component (from JSON) -->
+<nav class="hidden md:flex flex-col h-full py-md bg-surface border-r border-border-mid fixed left-0 top-0 w-[240px] z-40">
+<div class="px-xl mb-2xl">
+<h1 class="font-display text-card-title font-bold text-primary">Acion</h1>
+<p class="font-ui-secondary text-ui-secondary text-text-secondary mt-xs">Enterprise Tier</p>
+</div>
+<button class="mx-md mb-xl bg-primary-container text-on-primary-container font-ui-secondary text-ui-secondary py-sm px-md rounded-md flex items-center justify-center gap-xs hover:bg-accent-light transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+            New Project
+        </button>
+<div class="flex-1 overflow-y-auto px-xs flex flex-col gap-micro">
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-md bg-accent-muted text-primary border-r-2 border-primary font-ui-secondary text-ui-secondary" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">precision_manufacturing</span>
+                Digitize
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">history</span>
+                Job History
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">folder_open</span>
+                Assets
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto px-xs flex flex-col gap-micro pt-md border-t border-border-mid">
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">help_outline</span>
+                Support
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-md text-text-secondary hover:bg-elevated hover:text-on-surface transition-colors duration-200 font-ui-secondary text-ui-secondary group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors duration-200" style="font-size: 20px;">payments</span>
+                Billing
+            </a>
+</div>
+</nav>
+<!-- TopAppBar Component (from JSON) -->
+<header class="flex items-center justify-between px-xl h-[52px] ml-0 md:ml-[240px] bg-surface border-b border-border-mid fixed top-0 right-0 left-0 md:left-[240px] z-30 transition-all duration-300">
+<div class="flex items-center gap-sm md:hidden">
+<button class="text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display text-card-title font-bold text-on-surface">Workspace</h1>
+</div>
+<div class="hidden md:block">
+<h1 class="font-display text-card-title font-bold text-on-surface">Workspace</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-tertiary" style="font-size: 18px;">search</span>
+<input class="bg-surface-container-low border border-border-mid rounded-md py-xs pl-2xl pr-sm text-ui-secondary font-ui-secondary text-text-primary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all w-64 placeholder:text-text-tertiary" placeholder="Search jobs, assets..." type="text">
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full border-2 border-surface"></span>
+</button>
+<button class="text-text-secondary hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[240px] mt-[52px] p-md sm:p-xl lg:p-3xl max-w-[1200px] w-full mx-auto">
+<header class="mb-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+<div>
+<h2 class="font-page-title text-page-title text-text-primary">New Design</h2>
+<p class="font-body-base text-body-base text-text-secondary mt-micro">Upload your artwork and configure digitization parameters.</p>
+</div>
+<div class="flex items-center gap-sm font-label-mono text-label-mono text-text-secondary bg-surface-container px-sm py-xs rounded-md border border-border-mid">
+<span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+                SYSTEM: ONLINE
+            </div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Drop Zone & Quota -->
+<div class="lg:col-span-7 flex flex-col gap-md">
+<!-- Upload Drop Zone -->
+<div class="relative flex flex-col items-center justify-center p-3xl bg-surface border-2 border-dashed border-border-mid rounded-lg h-[400px] group hover:border-primary-container transition-colors duration-300 cursor-pointer overflow-hidden">
+<!-- Decorative subtle grid background -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="w-16 h-16 rounded-full bg-accent-muted flex items-center justify-center mb-md group-hover:scale-110 transition-transform duration-300 cubic-bezier(0.16, 1, 0.3, 1)">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 32px; font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<h3 class="font-section-heading text-card-title text-text-primary mb-xs">Drop your design here</h3>
+<p class="font-ui-secondary text-ui-secondary text-text-secondary mb-xl">PNG or JPEG · Max 15MB</p>
+<button class="bg-transparent border border-border-mid text-text-primary font-ui-secondary text-ui-secondary py-sm px-xl rounded-md hover:border-primary-container hover:text-primary-container transition-all duration-300 relative overflow-hidden group/btn">
+<span class="relative z-10">Browse Files</span>
+<div class="absolute inset-0 bg-accent-muted translate-y-[100%] group-hover/btn:translate-y-0 transition-transform duration-300 cubic-bezier(0.16, 1, 0.3, 1)"></div>
+</button>
+<!-- Hidden file input -->
+<input accept=".png,.jpg,.jpeg" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" type="file">
+</div>
+<!-- Quota Warning Banner -->
+<div class="bg-warning-muted border border-warning/20 rounded-md p-md flex items-start sm:items-center gap-md">
+<div class="bg-surface-dim p-xs rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-warning" style="font-size: 20px; font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-ui-secondary text-ui-secondary text-text-primary">Monthly Processing Quota</span>
+<span class="font-label-mono text-label-mono text-warning">42/50 JOBS</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-warning rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings Panel -->
+<div class="lg:col-span-5">
+<div class="bg-surface border border-border-mid rounded-lg p-xl sticky top-[80px]">
+<h3 class="font-section-heading text-card-title text-text-primary mb-xl flex items-center justify-between border-b border-border-mid pb-sm">
+                        Digitizing Settings
+                        <span class="material-symbols-outlined text-text-tertiary" style="font-size: 20px;">tune</span>
+</h3>
+<div class="flex flex-col gap-lg">
+<!-- Fabric Type Select -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase tracking-wider">Fabric Target</label>
+<div class="relative">
+<select class="w-full bg-bg border border-border-mid rounded-md py-sm pl-sm pr-xl text-ui-secondary font-ui-secondary text-text-primary appearance-none focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all cursor-pointer">
+<option value="cotton">Standard Cotton</option>
+<option value="denim">Heavyweight Denim</option>
+<option value="silk">Delicate Silk</option>
+<option value="polyester">Performance Polyester</option>
+<option value="canvas">Tough Canvas</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" style="font-size: 20px;">expand_more</span>
+</div>
+</div>
+<!-- Stitch Density Slider -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase tracking-wider">Stitch Density</label>
+<span class="font-data-mono text-data-mono text-primary-container bg-accent-muted px-xs py-micro rounded border border-primary-container/20">4.5 mm</span>
+</div>
+<div class="pt-sm">
+<input max="6.0" min="3.0" step="0.1" type="range" value="4.5">
+</div>
+<div class="flex justify-between font-label-mono text-[10px] text-text-tertiary mt-micro">
+<span class="">Dense (3.0)</span>
+<span class="">Loose (6.0)</span>
+</div>
+</div>
+<!-- Max Colors Slider & Palette -->
+<div class="flex flex-col gap-xs border-t border-border-mid pt-md">
+<div class="flex justify-between items-center">
+<label class="font-label-mono text-label-mono text-text-secondary uppercase tracking-wider">Color Limit</label>
+<span class="font-data-mono text-data-mono text-text-primary">8 Colors</span>
+</div>
+<div class="pt-sm">
+<input max="16" min="1" step="1" type="range" value="8">
+</div>
+<!-- Visual Color Dots representation -->
+<div class="flex gap-1 mt-sm flex-wrap">
+<div class="w-4 h-4 rounded-full bg-[#ff4d4d] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#4da6ff] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#5cd65c] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#ffcc00] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#ffffff] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#000000] border border-border-subtle"></div>
+<div class="w-4 h-4 rounded-full bg-[#b366ff] border border-border-mid"></div>
+<div class="w-4 h-4 rounded-full bg-[#ff9933] border border-border-mid"></div>
+<!-- Inactive slots -->
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+<div class="w-4 h-4 rounded-full bg-surface-container-high border border-border-subtle opacity-50"></div>
+</div>
+</div>
+<!-- Underlay Toggle -->
+<div class="flex items-center justify-between border-t border-border-mid pt-md">
+<div>
+<label class="font-ui-secondary text-ui-secondary text-text-primary block">Underlay Stitching</label>
+<span class="font-label-mono text-label-mono text-text-tertiary">Provides stable foundation</span>
+</div>
+<!-- Custom Toggle -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-bg border-4 appearance-none cursor-pointer" id="underlay-toggle" name="toggle" type="checkbox" style="border-color: rgb(245, 158, 11);">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="underlay-toggle" style="background-color: rgb(245, 158, 11);"></label>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-xl pt-lg border-t border-border-mid">
+<button class="w-full bg-primary-container text-on-primary-container font-ui-secondary text-card-title py-sm px-xl rounded-md flex items-center justify-center gap-sm hover:bg-accent-light transition-all duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)] hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-size: 20px;">magic_button</span>
+                            Digitize Now
+                        </button>
+<p class="text-center font-label-mono text-label-mono text-text-tertiary mt-sm">Estimated processing time: ~45s</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script for the toggle visual update
+        const toggleInput = document.getElementById('underlay-toggle');
+        const toggleLabel = toggleInput.nextElementSibling;
+        
+        toggleInput.addEventListener('change', function() {
+            if(this.checked) {
+                this.style.borderColor = '#f59e0b'; // amber
+                toggleLabel.style.backgroundColor = '#f59e0b';
+            } else {
+                this.style.borderColor = '#e5e2e1'; // secondary
+                toggleLabel.style.backgroundColor = '#353534'; // surface-variant
+            }
+        });
+        
+        // Initialize state
+        if(toggleInput.checked) {
+            toggleInput.style.borderColor = '#f59e0b';
+            toggleLabel.style.backgroundColor = '#f59e0b';
+        }
+    </script>
+
+
+</body></html>
