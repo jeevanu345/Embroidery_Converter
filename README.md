@@ -2,6 +2,8 @@
 
 A full-stack  web platform that converts raster images (PNG/JPEG) into machine-embroidery-ready DST files using computer vision and a stitch intelligence pipeline.
 
+> **Implementation status:** this is a preliminary platform. Several service integrations are exercised through mocks in the test suite, and the digitizer contains development placeholders and exception fallbacks. Do not interpret the architecture diagram as proof that every production integration or conversion-quality target has been validated end to end.
+
 ---
 
 ## Architecture
